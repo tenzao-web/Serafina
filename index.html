@@ -1,0 +1,1357 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Серафина — Милосердная</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800;900&family=Crimson+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600&display=swap');
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  @page {
+    size: A4;
+    margin: 0;
+  }
+
+  body {
+    background: #060608;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px;
+    gap: 40px;
+    font-family: 'Crimson Pro', serif;
+  }
+
+  @media print {
+    body {
+      background: none;
+      padding: 0;
+      gap: 0;
+    }
+    .page {
+      box-shadow: none !important;
+      margin: 0 !important;
+      border-radius: 0 !important;
+      page-break-after: always;
+      page-break-inside: avoid;
+    }
+    .page:last-child {
+      page-break-after: auto;
+    }
+  }
+
+  /* ─── Page ─── */
+  .page {
+    width: 210mm;
+    height: 297mm;
+    max-height: 297mm;
+    position: relative;
+    overflow: hidden;
+    border-radius: 2px;
+    box-shadow: 0 0 90px rgba(180,140,100,.2), 0 0 40px rgba(0,0,0,.85);
+  }
+
+  /* Warm ivory / cream base with subtle warmth */
+  .page::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='350' height='350'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.55' numOctaves='6' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='350' height='350' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E"),
+      radial-gradient(ellipse at 35% 20%, rgba(220,190,150,0.10) 0%, transparent 55%),
+      radial-gradient(ellipse at 60% 75%, rgba(200,170,130,0.08) 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 50%, rgba(30,20,15,0.06) 0%, transparent 70%),
+      linear-gradient(155deg,
+        #f5ede0 0%,
+        #efe4d3 12%,
+        #e8dac8 28%,
+        #e0d0bb 45%,
+        #dccab3 55%,
+        #e2d2be 70%,
+        #eadcc8 85%,
+        #f0e6d5 100%);
+    z-index: 0;
+  }
+
+  /* Aging — warm sepia corners & edges */
+  .page::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 8% 8%, rgba(100,65,25,0.11) 0%, transparent 32%),
+      radial-gradient(circle at 93% 7%, rgba(90,58,20,0.09) 0%, transparent 28%),
+      radial-gradient(circle at 88% 88%, rgba(105,70,28,0.10) 0%, transparent 36%),
+      radial-gradient(circle at 6% 92%, rgba(95,62,22,0.09) 0%, transparent 33%),
+      radial-gradient(circle at 50% 50%, rgba(70,45,15,0.03) 0%, transparent 55%),
+      radial-gradient(circle at 25% 70%, rgba(110,72,30,0.05) 0%, transparent 22%),
+      radial-gradient(circle at 75% 25%, rgba(105,68,25,0.04) 0%, transparent 18%),
+      linear-gradient(to right, rgba(70,40,10,0.13) 0%, transparent 3.5%),
+      linear-gradient(to left, rgba(70,40,10,0.11) 0%, transparent 3.5%),
+      linear-gradient(to bottom, rgba(70,40,10,0.09) 0%, transparent 2.5%),
+      linear-gradient(to top, rgba(70,40,10,0.11) 0%, transparent 2.5%);
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .page-inner {
+    position: relative;
+    z-index: 2;
+    padding: 52px 56px 48px;
+    height: 297mm;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  /* ─── Border — double cross pattern ─── */
+  .border-frame {
+    position: absolute;
+    z-index: 3;
+    pointer-events: none;
+  }
+
+  .border-top, .border-bottom {
+    left: 26px;
+    right: 26px;
+    height: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+  }
+  .border-top { top: 18px; }
+  .border-bottom { bottom: 18px; }
+
+  .border-left, .border-right {
+    top: 26px;
+    bottom: 26px;
+    width: 16px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+  }
+  .border-left { left: 14px; }
+  .border-right { right: 14px; }
+
+  .bline-h {
+    width: 100%;
+    height: 1.5px;
+    background: linear-gradient(90deg, transparent, rgba(140,90,35,0.25) 8%, rgba(140,90,35,0.40) 50%, rgba(140,90,35,0.25) 92%, transparent);
+  }
+  .bline-h-thin {
+    width: 100%;
+    height: 0.5px;
+    background: linear-gradient(90deg, transparent, rgba(140,90,35,0.15) 12%, rgba(140,90,35,0.22) 50%, rgba(140,90,35,0.15) 88%, transparent);
+  }
+  .bline-h-cross {
+    width: 100%;
+    height: 1px;
+    background: repeating-linear-gradient(90deg,
+      transparent 0px, transparent 14px,
+      rgba(140,90,35,0.18) 14px, rgba(140,90,35,0.18) 16px,
+      transparent 16px, transparent 20px,
+      rgba(140,90,35,0.12) 20px, rgba(140,90,35,0.12) 21px);
+  }
+
+  .bline-v {
+    height: 100%;
+    width: 1.5px;
+    background: linear-gradient(180deg, transparent, rgba(140,90,35,0.25) 8%, rgba(140,90,35,0.40) 50%, rgba(140,90,35,0.25) 92%, transparent);
+  }
+  .bline-v-thin {
+    height: 100%;
+    width: 0.5px;
+    background: linear-gradient(180deg, transparent, rgba(140,90,35,0.15) 12%, rgba(140,90,35,0.22) 50%, rgba(140,90,35,0.15) 88%, transparent);
+  }
+  .bline-v-cross {
+    height: 100%;
+    width: 1px;
+    background: repeating-linear-gradient(180deg,
+      transparent 0px, transparent 14px,
+      rgba(140,90,35,0.18) 14px, rgba(140,90,35,0.18) 16px,
+      transparent 16px, transparent 20px,
+      rgba(140,90,35,0.12) 20px, rgba(140,90,35,0.12) 21px);
+  }
+
+  /* Corner crosses */
+  .corner {
+    position: absolute;
+    z-index: 4;
+    pointer-events: none;
+    font-size: 18px;
+    line-height: 1;
+    color: rgba(140,90,35,0.32);
+  }
+  .corner-tl { top: 7px; left: 7px; }
+  .corner-tr { top: 7px; right: 7px; transform: scaleX(-1); }
+  .corner-bl { bottom: 7px; left: 7px; transform: scaleY(-1); }
+  .corner-br { bottom: 7px; right: 7px; transform: scale(-1,-1); }
+
+  /* ─── Typography ─── */
+  .title-section {
+    text-align: center;
+    margin-bottom: 14px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid rgba(140,90,35,0.14);
+  }
+
+  h1 {
+    font-family: 'Cinzel', serif;
+    font-weight: 800;
+    font-size: 38px;
+    color: #1a0c04;
+    letter-spacing: 7px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    text-shadow: 0 1px 3px rgba(100,60,15,0.10);
+  }
+
+  .subtitle {
+    font-family: 'Cinzel', serif;
+    font-weight: 400;
+    font-size: 15px;
+    color: #5a3518;
+    letter-spacing: 3px;
+  }
+
+  .subtitle-italic {
+    font-family: 'Crimson Pro', serif;
+    font-weight: 400;
+    font-style: italic;
+    font-size: 15.5px;
+    color: #5a3518;
+    letter-spacing: 2px;
+  }
+
+  .ornament-divider {
+    text-align: center;
+    color: rgba(140,90,35,0.30);
+    font-size: 13px;
+    letter-spacing: 14px;
+    margin: 14px 0;
+    user-select: none;
+  }
+
+  .ornament-divider-sm {
+    text-align: center;
+    color: rgba(140,90,35,0.22);
+    font-size: 10px;
+    letter-spacing: 10px;
+    margin: 10px 0;
+    user-select: none;
+  }
+
+  /* Epigraph */
+  .epigraph {
+    text-align: center;
+    font-style: italic;
+    color: #3e1e08;
+    font-size: 14.5px;
+    line-height: 2;
+    margin: 10px 22px 14px;
+    padding: 14px 20px;
+    border-top: 1px solid rgba(140,90,35,0.14);
+    border-bottom: 1px solid rgba(140,90,35,0.14);
+    background: rgba(140,90,35,0.03);
+  }
+
+  /* Text block */
+  .text-block {
+    color: #100604;
+    font-size: 15px;
+    line-height: 1.88;
+    margin-bottom: 9px;
+    text-align: justify;
+    hyphens: auto;
+  }
+
+  .text-block.centered {
+    text-align: center;
+  }
+
+  /* Verse */
+  .verse-centered {
+    text-align: center;
+    color: #1a0c04;
+    font-size: 14.5px;
+    line-height: 2.3;
+    margin: 12px 0;
+  }
+
+  .verse-line {
+    display: block;
+  }
+
+  /* Emphasis words */
+  .emphasis-word {
+    font-family: 'Cinzel', serif;
+    font-weight: 900;
+    font-size: 25px;
+    color: #1a0c04;
+    display: block;
+    text-align: center;
+    margin: 16px 0 10px;
+    letter-spacing: 7px;
+    text-transform: uppercase;
+  }
+
+  .emphasis-word-sm {
+    font-family: 'Cinzel', serif;
+    font-weight: 600;
+    font-size: 17px;
+    color: #2e1608;
+    display: block;
+    text-align: center;
+    margin: 14px 0 8px;
+    letter-spacing: 4px;
+  }
+
+  /* Dialogue */
+  .dialogue {
+    margin: 10px 0;
+    padding: 5px 28px;
+    position: relative;
+  }
+
+  .dialogue-line {
+    font-style: italic;
+    color: #1a0c04;
+    font-size: 15px;
+    line-height: 1.9;
+    margin-bottom: 3px;
+    text-align: center;
+  }
+
+  .dialogue-line::before {
+    content: '—\00a0';
+    color: rgba(140,90,35,0.40);
+    font-weight: 700;
+    font-style: normal;
+  }
+
+  .pause {
+    text-align: center;
+    color: #7a4a1e;
+    font-style: italic;
+    font-size: 12px;
+    margin: 6px 0;
+    letter-spacing: 4px;
+  }
+
+  /* Section labels */
+  .record-label {
+    text-align: center;
+    font-style: italic;
+    color: #5a3518;
+    font-size: 13px;
+    margin: 10px 0;
+    padding: 8px 22px;
+    background: rgba(140,90,35,0.04);
+    border: 1px solid rgba(140,90,35,0.12);
+    display: inline-block;
+  }
+
+  .record-label-wrap {
+    text-align: center;
+    margin: 10px 0;
+  }
+
+  /* Cross symbol */
+  .cross-symbol {
+    text-align: center;
+    font-size: 28px;
+    color: rgba(140,90,35,0.22);
+    margin: 12px 0;
+    user-select: none;
+  }
+
+  /* Page number */
+  .page-number {
+    position: absolute;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 5;
+    font-family: 'Cinzel', serif;
+    font-weight: 500;
+    font-size: 11px;
+    color: rgba(140,90,35,0.32);
+    letter-spacing: 4px;
+  }
+
+  /* Dramatic lines */
+  .dramatic {
+    text-align: center;
+    font-family: 'Cinzel', serif;
+    font-size: 15px;
+    color: #1a0c04;
+    margin: 8px 0;
+    line-height: 1.9;
+  }
+
+  .dramatic.large {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin: 12px 0;
+  }
+
+  .spacer { height: 7px; }
+  .spacer-lg { height: 13px; }
+  .spacer-xl { height: 20px; }
+
+  .flex-grow { flex: 1; }
+
+  /* Whisper text */
+  .whisper {
+    font-style: italic;
+    color: #3e1e08;
+    font-size: 13px;
+    line-height: 2.1;
+    text-align: center;
+    margin: 8px 22px;
+    opacity: 0.78;
+  }
+
+  /* Name display */
+  .name-display {
+    font-family: 'Cinzel', serif;
+    font-weight: 700;
+    font-size: 28px;
+    color: #1a0c04;
+    text-align: center;
+    letter-spacing: 10px;
+    text-transform: uppercase;
+    margin: 14px 0;
+    text-shadow: 0 1px 3px rgba(100,60,15,0.07);
+  }
+
+  /* Watermark */
+  .watermark {
+    position: absolute;
+    z-index: 1;
+    opacity: 0.022;
+    font-size: 300px;
+    color: #1a0c04;
+    pointer-events: none;
+    user-select: none;
+  }
+  .watermark-center {
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  /* ─── ART BACKGROUND ─── */
+  .art-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    overflow: hidden;
+  }
+  .art-bg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.42;
+    filter: sepia(10%) saturate(0.85) brightness(1.02) contrast(0.97);
+  }
+  .art-bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 50% 40%, rgba(228,216,196,0.18) 0%, rgba(228,216,196,0.52) 80%),
+      linear-gradient(to bottom, rgba(228,216,196,0.38) 0%, transparent 13%, transparent 87%, rgba(228,216,196,0.38) 100%);
+    pointer-events: none;
+  }
+
+  /* Text shadow on art pages */
+  .page-with-bg .text-block,
+  .page-with-bg .verse-centered,
+  .page-with-bg .dramatic,
+  .page-with-bg .dialogue-line,
+  .page-with-bg .pause,
+  .page-with-bg .emphasis-word,
+  .page-with-bg .emphasis-word-sm,
+  .page-with-bg .epigraph,
+  .page-with-bg .whisper,
+  .page-with-bg .name-display,
+  .page-with-bg .record-label,
+  .page-with-bg h1,
+  .page-with-bg .subtitle,
+  .page-with-bg .subtitle-italic,
+  .page-with-bg .cross-symbol {
+    text-shadow:
+      0 0 12px rgba(228,216,196,0.9),
+      0 0 24px rgba(228,216,196,0.6),
+      0 0 5px rgba(240,232,218,1);
+  }
+
+  /* ─── Unique elements: sacred / mercy theme ─── */
+
+  /* Wound counter — small tally marks */
+  .tally {
+    text-align: center;
+    color: rgba(140,90,35,0.25);
+    font-size: 16px;
+    letter-spacing: 8px;
+    margin: 10px 0;
+    user-select: none;
+  }
+
+  /* Heartbeat line */
+  .heartbeat {
+    text-align: center;
+    color: rgba(140,90,35,0.20);
+    font-size: 12px;
+    letter-spacing: 6px;
+    margin: 8px 0;
+    user-select: none;
+    font-family: monospace;
+  }
+
+  /* Sacred text block */
+  .sacred-text {
+    text-align: center;
+    padding: 12px 30px;
+    margin: 12px 0;
+    position: relative;
+    border-left: 2px solid rgba(140,90,35,0.12);
+    border-right: 2px solid rgba(140,90,35,0.12);
+    background: rgba(140,90,35,0.025);
+  }
+
+  .sacred-text .inner {
+    font-style: italic;
+    color: #2e1608;
+    font-size: 14px;
+    line-height: 2.2;
+  }
+
+  /* Silence / void */
+  .void {
+    text-align: center;
+    letter-spacing: 24px;
+    color: rgba(140,90,35,0.18);
+    font-size: 20px;
+    margin: 16px 0;
+    user-select: none;
+  }
+
+  /* Fracture text — spaced, broken */
+  .fracture {
+    text-align: center;
+    font-family: 'Cinzel', serif;
+    font-weight: 400;
+    font-size: 13px;
+    color: #5a3518;
+    letter-spacing: 6px;
+    margin: 8px 0;
+    opacity: 0.7;
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ PAGE 1 — «ЧУДО БЕЗ ЦЕНЫ» ============ -->
+<div class="page page-with-bg">
+  <div class="art-bg">
+    <img src="https://i.postimg.cc/xdphV2Dp/Serafina-1.png" alt="Серафина исцеляет раненого, мягкий свет окутывает её руки">
+  </div>
+
+  <div class="watermark watermark-center">✙</div>
+  <div class="corner corner-tl">✦</div>
+  <div class="corner corner-tr">✦</div>
+  <div class="corner corner-bl">✦</div>
+  <div class="corner corner-br">✦</div>
+  <div class="border-frame border-top">
+    <div class="bline-h"></div>
+    <div class="bline-h-cross"></div>
+    <div class="bline-h-thin"></div>
+  </div>
+  <div class="border-frame border-bottom">
+    <div class="bline-h-thin"></div>
+    <div class="bline-h-cross"></div>
+    <div class="bline-h"></div>
+  </div>
+  <div class="border-frame border-left">
+    <div class="bline-v"></div>
+    <div class="bline-v-cross"></div>
+    <div class="bline-v-thin"></div>
+  </div>
+  <div class="border-frame border-right">
+    <div class="bline-v-thin"></div>
+    <div class="bline-v-cross"></div>
+    <div class="bline-v"></div>
+  </div>
+
+  <div class="page-inner">
+    <div class="spacer-xl"></div>
+
+    <div class="title-section">
+      <h1>Серафина</h1>
+      <div class="subtitle">Милосердная</div>
+      <div class="spacer"></div>
+      <div class="ornament-divider">✦ ✦ ✦</div>
+      <div class="subtitle-italic">Та, что забирает чужую боль</div>
+    </div>
+
+    <div class="spacer"></div>
+
+    <div class="epigraph">
+      Милосердие — не добродетель.<br><br>
+      Это приговор, который она вынесла себе сама.
+    </div>
+
+    <div class="spacer-lg"></div>
+
+    <div class="text-block centered">
+      Первым, кого Серафина исцелила, был мальчик. Ему было шесть — на два года меньше, чем ей. Его принесли в лагерь на рассвете: обожжённого, изломанного, с глазами, которые уже не видели ничего, кроме боли. Лекари покачали головами и отошли. Священник начал читать отходную.
+    </div>
+
+    <div class="spacer"></div>
+
+    <div class="text-block centered">
+      А она просто положила руки ему на грудь.
+    </div>
+
+    <div class="spacer"></div>
+
+    <div class="text-block centered">
+      Никто не учил её этому. Никто не объяснял, как это работает. Она даже не знала, что делает, — просто не могла смотреть, как он умирает, и не попытаться. Руки легли сами, как ложатся на рану, когда хочешь остановить кровь. Только крови не было. Был только жар. Только боль. И что-то внутри неё — глубокое, безымянное — потянулось к этой боли, как река тянется к морю.
+    </div>
+
+    <div class="ornament-divider-sm">— ✦ —</div>
+
+    <div class="text-block centered">
+      Ожоги сошли с его кожи за двенадцать ударов сердца. Кости срослись без звука. Глаза — пустые, мёртвые глаза шестилетнего ребёнка — моргнули. И он заплакал. Не от боли. От того, что боль <em>ушла</em>.
+    </div>
+
+    <div class="spacer"></div>
+
+    <div class="text-block centered">
+      Лагерь замер. Священник оборвал молитву на полуслове. Лекари подбежали, проверили — раз, другой, третий. Ничего. Ни ожогов, ни переломов, ни шрамов. Мальчик дышал ровно, как будто проснулся после долгого, спокойного сна.
+    </div>
+
+    <div class="spacer"></div>
+
+    <div class="dramatic">Чудо.</div>
+
+    <div class="spacer"></div>
+
+    <div class="text-block centered">
+      Так они сказали. <em>Чудо.</em> И повторяли это слово весь день, и шептали его друг другу, и несли его дальше — по дорогам, по деревням, по разрушенным городам, где люди уже разучились надеяться.
+    </div>
+
+    <div class="spacer"></div>
+
+    <div class="whisper">Никто не спросил, почему после этого она два дня не могла встать.</div>
+
+    <div class="flex-grow"></div>
+    <div class="page-number">— 1 —</div>
+  </div>
+</div>
+
+<!-- ============ PAGE 2 — «БЕССМЕРТНЫЙ» ============ -->
+<div class="page page-with-bg">
+  <div class="art-bg">
+    <img src="https://i.postimg.cc/BbHVFPLf/Serafina-2.png" alt="Рыцарь в тёмных доспехах стоит на страже рядом с Серафиной">
+  </div>
+
+  <div class="corner corner-tl">✦</div>
+  <div class="corner corner-tr">✦</div>
+  <div class="corner corner-bl">✦</div>
+  <div class="corner corner-br">✦</div>
+  <div class="border-frame border-top">
+    <div class="bline-h"></div>
+    <div class="bline-h-cross"></div>
+    <div class="bline-h-thin"></div>
+  </div>
+  <div class="border-frame border-bottom">
+    <div class="bline-h-thin"></div>
+    <div class="bline-h-cross"></div>
+    <div class="bline-h"></div>
+  </div>
+  <div class="border-frame border-left">
+    <div class="bline-v"></div>
+    <div class="bline-v-cross"></div>
+    <div class="bline-v-thin"></div>
+  </div>
+  <div class="border-frame border-right">
+    <div class="bline-v-thin"></div>
+    <div class="bline-v-cross"></div>
+    <div class="bline-v"></div>
+  </div>
+
+  <div class="page-inner">
+    <div class="spacer-xl"></div>
+
+    <div class="text-block centered">
+      Её рыцарь пришёл позже. Не сразу. Не по приказу.
+    </div>
+
+    <div class="spacer"></div>
+
+    <div class="text-block centered">
+      Его нашли на третий день после Битвы у Разлома — того самого боя, где Серафина впервые вышла на поле и где её руки коснулись сорока семи умирающих за одну ночь. Он лежал под грудой тел — чужих и своих, — и единственное, что отличало его от мёртвых, это то, что он ещё дышал. Едва. Медленно. Упрямо.
+    </div>
+
+    <div class="spacer"></div>
+
+    <div class="text-block centered">
+      У него не было имени. Или он не хотел его называть — в те дни многие отказывались от имён, потому что имена привязывали к прошлому, а прошлого больше не существовало. Солдаты звали его по-разному: <em>Молчун, Тень, Последний</em>. Но закрепилось другое.
+    </div>
+
+    <div class="spacer-lg"></div>
+
+    <div class="name-display">Бессмертный</div>
+
+    <div class="ornament-divider-sm">— ✦ —</div>
+
+    <div class="text-block centered">
+      Не потому, что он не мог умереть. А потому, что <em>не умирал</em>. Раз за разом. Бой за боем. Там, где падали десятки, он оставался стоять — израненный, залитый кровью, едва держащий меч, но стоящий. Не благодаря силе или мастерству — он не был лучшим фехтовальщиком, не владел магией, не носил зачарованных доспехов. Он просто отказывался падать.
+    </div>
+
+    <div class="spacer"></div>
+
+    <div class="text-block centered">
+      Когда Серафина исцелила его в ту ночь — положила руки на изуродованную грудную клетку, собрала осколки рёбер, сшила разорванные лёгкие светом, который тёк из её ладоней, как тёплая вода, — он открыл глаза и посмотрел на неё. Долго. Без благодарности. Без удивления. Без страха.
+    </div>
+
+    <div class="spacer"></div>
+
+    <div class="text-block centered">
+      <em>Он посмотрел на неё так, как смотрят на того, кого узнают.</em>
+    </div>
+
+    <div class="spacer"></div>
+
+    <div class="dialogue">
+      <div class="dialogue-line">Зачем?</div>
+    </div>
+
+    <div class="text-block centered"><em>Одно слово. Первое, что он произнёс.</em></div>
+
+    <div class="spacer"></div>
+
+    <div class="text-block centered">
+      Она не ответила. Только убрала руки, встала и пошла к следующему. А он лежал на мокрой от крови земле, смотрел ей вслед и видел то, чего не замечали остальные: как её шаг стал короче на одну ступню, как плечи чуть опустились, как она на мгновение схватилась за край повозки, чтобы не упасть.
+    </div>
+
+    <div class="spacer"></div>
+
+    <div class="text-block centered">
+      На следующее утро он стоял у входа в её шатёр. Молча. С мечом. Его никто не звал. Его никто не просил.
+    </div>
+
+    <div class="spacer"></div>
+
+    <div class="dramatic">Он просто встал — и больше не уходил.</div>
+
+    <div class="flex-grow"></div>
+    <div class="page-number">— 2 —</div>
+  </div>
+</div>
+
+<!-- ============ PAGE 3 — «ГРАНЬ» ============ -->
+<div class="page page-with-bg">
+  <div class="art-bg">
+    <img src="https://i.postimg.cc/28dt8vNd/Serafina-3.png" alt="Серафина на краю, истощённая, свет вокруг неё угасает">
+  </div>
+
+  <div class="watermark watermark-center">✙</div>
+  <div class="corner corner-tl">✦</div>
+  <div class="corner corner-tr">✦</div>
+  <div class="corner corner-bl">✦</div>
+  <div class="corner corner-br">✦</div>
+  <div class="border-frame border-top">
+    <div class="bline-h"></div>
+    <div class="bline-h-cross"></div>
+    <div class="bline-h-thin"></div>
+  </div>
+  <div class="border-frame border-bottom">
+    <div class="bline-h-thin"></div>
+    <div class="bline-h-cross"></div>
+    <div class="bline-h"></div>
+  </div>
+  <div class="border-frame border-left">
+    <div class="bline-v"></div>
+    <div class="bline-v-cross"></div>
+    <div class="bline-v-thin"></div>
+  </div>
+  <div class="border-frame border-right">
+    <div class="bline-v-thin"></div>
+    <div class="bline-v-cross"></div>
+    <div class="bline-v"></div>
+  </div>
+
+  <div class="page-inner">
+    <div class="spacer-xl"></div>
+
+    <div class="emphasis-word">Касание.</div>
+
+    <div class="text-block centered">
+      <em>Её касание.</em>
+    </div>
+
+    <div class="spacer"></div>
+
+    <div class="text-block centered">
+      Когда Серафина прикасается к раненому — она не просто лечит. Она <strong>забирает</strong>. Боль переходит в неё — целиком, без остатка, как вода, которую переливают из одного сосуда в другой. Перелом — и её кости ноют, хотя целы. Ожог — и её кожа горит, хотя на ней нет ни следа. Агония умирающего — и она чувствует каждый миг его ухода, каждую секунду, в которую тело отказывается жить.
+    </div>
+
+    <div class="spacer"></div>
+
+    <div class="text-block centered">
+      Она проживает каждую смерть, от которой спасает. Каждую. Целиком.
+    </div>
+
+    <div class="ornament-divider-sm">— ✦ —</div>
+
+    <div class="text-block centered">
+      И с каждым разом грань становится тоньше.
+    </div>
+
+    <div class="spacer"></div>
+
+    <div class="text-block centered">
+      Сначала она могла исцелять десятки — и подниматься. Потом — дюжину, и после ей нужен был день отдыха. Потом — пятерых, и кто-то должен был нести её на руках, потому что ноги отказывали. Не от слабости мышц — от того, что тело переставало понимать, где заканчивается её боль и начинается чужая.
+    </div>
+
+    <div class="spacer"></div>
+
+    <div class="text-block centered">
+      Целители осматривали её после каждого исцеления. Искали раны, болезни, следы — и не находили ничего. Тело было здоровым. Идеально здоровым. Но что-то внутри неё <em>стиралось</em>. Медленно, неуловимо, как рисунок на монете, которую слишком часто передают из рук в руки.
+    </div>
+
+    <div class="spacer-lg"></div>
+
+    <div class="record-label-wrap">
+      <div class="record-label">Из записей военного лекаря Бренна:<br><strong>«Её тело не разрушается. Оно забывает, что принадлежит ей.»</strong></div>
+    </div>
+
+    <div class="spacer-lg"></div>
+
+    <div class="text-block centered">
+      А потом начались <em>провалы</em>. Мгновения, когда она замирала посреди шага, посреди разговора, посреди вдоха — и смотрела сквозь мир глазами, которые видели что-то другое. Что-то, чего не видел больше никто.
+    </div>
+
+    <div class="spacer"></div>
+
+    <div class="text-block centered">
+      Бессмертный первым это заметил. Научился узнавать по едва заметному замедлению её взгляда, по тому, как пальцы на секунду сжимались в кулаки, будто она хваталась за что-то невидимое. Он не знал, что она видит в эти мгновения. Она никогда не рассказывала.
+    </div>
+
+    <div class="spacer"></div>
+
+    <div class="text-block centered">
+      Но однажды, когда провал длился дольше обычного — семь ударов сердца, он считал, — она вернулась с такими глазами, словно побывала в месте, из которого не возвращаются.
+    </div>
+
+    <div class="spacer"></div>
+
+    <div class="dialogue">
+      <div class="dialogue-line">Я их слышу. Всех. Даже тех, кого не спасла.</div>
+    </div>
+
+    <div class="spacer"></div>
+
+    <div class="dramatic"><em>Он не ответил. Только встал ближе.</em></div>
+
+    <div class="flex-grow"></div>
+    <div class="page-number">— 3 —</div>
+  </div>
+</div>
+
+<!-- ============ PAGE 4 — «ВОПРОС» ============ -->
+<div class="page page-with-bg">
+  <div class="art-bg">
+    <img src="https://i.postimg.cc/QtW4LKqv/Serafina-4.png" alt="Серафина и Бессмертный сидят в тишине перед закатом">
+  </div>
+
+  <div class="corner corner-tl">✦</div>
+  <div class="corner corner-tr">✦</div>
+  <div class="corner corner-bl">✦</div>
+  <div class="corner corner-br">✦</div>
+  <div class="border-frame border-top">
+    <div class="bline-h"></div>
+    <div class="bline-h-cross"></div>
+    <div class="bline-h-thin"></div>
+  </div>
+  <div class="border-frame border-bottom">
+    <div class="bline-h-thin"></div>
+    <div class="bline-h-cross"></div>
+    <div class="bline-h"></div>
+  </div>
+  <div class="border-frame border-left">
+    <div class="bline-v"></div>
+    <div class="bline-v-cross"></div>
+    <div class="bline-v-thin"></div>
+  </div>
+  <div class="border-frame border-right">
+    <div class="bline-v-thin"></div>
+    <div class="bline-v-cross"></div>
+    <div class="bline-v"></div>
+  </div>
+
+  <div class="page-inner">
+    <div class="spacer-xl"></div>
+
+    <div class="text-block centered">
+      Они никогда не говорили много. Их разговоры были короткими — как вдохи между ударами, как паузы между шагами. Слова стоили дорого в мире, где каждый день мог оказаться последним, и они оба это знали.
+    </div>
+
+    <div class="spacer"></div>
+
+    <div class="text-block centered">
+      Но иногда, когда бой затихал и земля ещё дымилась, когда раненые уже были перевязаны, а мёртвые — накрыты, — он садился рядом с ней. Не напротив, не лицом к лицу. <em>Рядом.</em> Плечом к плечу. Так, чтобы она могла чувствовать его тепло, не поворачивая головы.
+    </div>
+
+    <div class="text-block centered">
+      В ту ночь — за три дня до Каладора, на берегу реки, которая несла в себе отражения звёзд и запах гари с дальних полей, — она спросила:
+    </div>
+
+    <div class="spacer"></div>
+
+    <div class="dialogue">
+      <div class="dialogue-line">Ты когда-нибудь думал о том, каково это — умирать?</div>
+    </div>
+
+    <div class="spacer"></div>
+
+    <div class="text-block centered">
+      <em>Он молчал. Долго. Река текла. Звёзды горели. Где-то далеко выл волк — или не волк.</em>
+    </div>
+
+    <div class="spacer"></div>
+
+    <div class="dialogue">
+      <div class="dialogue-line">Каждый день.</div>
+    </div>
+
+    <div class="pause">· · ·&emsp;тишина&emsp;· · ·</div>
+
+    <div class="dialogue">
+      <div class="dialogue-line">А каково это — забирать чужую смерть?</div>
+    </div>
+
+    <div class="spacer"></div>
+
+    <div class="text-block centered">
+      Она закрыла глаза. Не от боли — от того, что не знала, как сказать правду так, чтобы она не звучала как жалоба. Она никогда не жаловалась. Не позволяла себе. Жалоба означала бы, что она жалеет о выборе, а она не жалела. Не имела права.
+    </div>
+
+    <div class="spacer"></div>
+
+    <div class="dialogue">
+      <div class="dialogue-line">Как будто тонешь. Каждый раз. Только воды нет, и дна нет, и берега нет. Есть только чужая боль — и ты в ней. Вся. Целиком. И нужно найти дорогу обратно, а дороги каждый раз всё меньше.</div>
+    </div>
+
+    <div class="spacer-lg"></div>
+
+    <div class="text-block centered">
+      Он повернулся к ней. Медленно. Снял перчатку — ту, правую, которую никогда не снимал при других. Протянул руку — открытую, с мозолями от рукояти и шрамами от чужих клинков.
+    </div>
+
+    <div class="spacer"></div>
+
+    <div class="text-block centered">
+      Она посмотрела на его ладонь. И впервые за всё время — <em>не прикоснулась</em>.
+    </div>
+
+    <div class="spacer"></div>
+
+    <div class="dialogue">
+      <div class="dialogue-line">Я боюсь. Что однажды коснусь тебя — и заберу что-нибудь. Что-нибудь, что не смогу вернуть.</div>
+    </div>
+
+    <div class="spacer"></div>
+
+    <div class="text-block centered">
+      <em>Его рука не дрогнула.</em>
+    </div>
+
+    <div class="spacer"></div>
+
+    <div class="dialogue">
+      <div class="dialogue-line">У меня нечего забирать. Всё, что имеет значение, я уже отдал, когда встал у твоего шатра.</div>
+    </div>
+
+    <div class="spacer"></div>
+
+    <div class="text-block centered">
+      Она не взяла его руку. Но и он не убрал её. Они так и сидели — рука к руке, ладонь над ладонью, не касаясь, — пока не взошло солнце.
+    </div>
+
+    <div class="flex-grow"></div>
+    <div class="page-number">— 4 —</div>
+  </div>
+</div>
+
+<!-- ============ PAGE 5 — «ПЕРВЫЙ КОНЕЦ» ============ -->
+<div class="page page-with-bg">
+  <div class="art-bg">
+    <img src="https://i.postimg.cc/G3G7qYtd/Serafina-5.png" alt="Серафина падает на поле боя, свет покидает её тело">
+  </div>
+
+  <div class="watermark watermark-center">✙</div>
+  <div class="corner corner-tl">✦</div>
+  <div class="corner corner-tr">✦</div>
+  <div class="corner corner-bl">✦</div>
+  <div class="corner corner-br">✦</div>
+  <div class="border-frame border-top">
+    <div class="bline-h"></div>
+    <div class="bline-h-cross"></div>
+    <div class="bline-h-thin"></div>
+  </div>
+  <div class="border-frame border-bottom">
+    <div class="bline-h-thin"></div>
+    <div class="bline-h-cross"></div>
+    <div class="bline-h"></div>
+  </div>
+  <div class="border-frame border-left">
+    <div class="bline-v"></div>
+    <div class="bline-v-cross"></div>
+    <div class="bline-v-thin"></div>
+  </div>
+  <div class="border-frame border-right">
+    <div class="bline-v-thin"></div>
+    <div class="bline-v-cross"></div>
+    <div class="bline-v"></div>
+  </div>
+
+  <div class="page-inner">
+    <div class="spacer-xl"></div>
+
+    <div class="text-block centered">
+      Каладор встретил их так, как встречает всех: молча. Цветы Лирионы по-прежнему покрывали поля вокруг городских стен — золотые, тихие, вечные. Но за стенами шёл бой. Разлом открылся прямо в центре города, и демоны хлынули из него — не волной, а потоком, бесконечным и равнодушным, как река в половодье.
+    </div>
+
+    <div class="spacer"></div>
+
+    <div class="text-block centered">
+      Раненых было столько, что их перестали считать. Их несли отовсюду — на щитах, на руках, на плечах. Складывали рядами на площади перед храмом. Ряд. Ещё ряд. Ещё. Стоны сливались в один непрерывный звук, от которого хотелось зажать уши и бежать.
+    </div>
+
+    <div class="ornament-divider-sm">— ✦ —</div>
+
+    <div class="text-block centered">
+      Серафина не побежала.
+    </div>
+
+    <div class="spacer"></div>
+
+    <div class="text-block centered">
+      Она опустилась на колени рядом с первым. Положила руки. Закрыла глаза. И начала делать то, что умела лучше всего на свете, — <em>забирать чужую боль</em>.
+    </div>
+
+    <div class="spacer"></div>
+
+    <div class="text-block centered">
+      Первый. Второй. Пятый. Десятый. Двадцатый. Тридцатый. Она двигалась от тела к телу — бледная, тонкая, как свеча, которая горит с двух концов. Свет в её руках уже не был тёплым — он стал горячим, почти обжигающим, словно что-то внутри неё горело слишком ярко, слишком быстро.
+    </div>
+
+    <div class="spacer"></div>
+
+    <div class="heartbeat">— ∙ — ∙ — ∙ — ∙ — ∙ —</div>
+
+    <div class="spacer"></div>
+
+    <div class="text-block centered">
+      Бессмертный стоял над ней. Рубил тех, кто прорывался слишком близко. Не отходил ни на шаг. Считал: каждое касание, каждый вздох, каждый миг, когда её пальцы начинали дрожать чуть сильнее прежнего.
+    </div>
+
+    <div class="spacer"></div>
+
+    <div class="text-block centered">
+      На пятьдесят третьем — она остановилась.
+    </div>
+
+    <div class="spacer"></div>
+
+    <div class="text-block centered">
+      Не потому что хотела. Руки легли на грудь умирающего — молодого воина, почти мальчишки, с пробитым лёгким и глазами, полными слёз, — и <strong>ничего не произошло</strong>. Свет мигнул. Дрогнул. И погас.
+    </div>
+
+    <div class="spacer"></div>
+
+    <div class="dramatic large">Она посмотрела на свои руки.</div>
+
+    <div class="spacer"></div>
+
+    <div class="text-block centered">
+      <em>Пустые.</em>
+    </div>
+
+    <div class="spacer"></div>
+
+    <div class="text-block centered">
+      Мальчик умер. Прямо под её ладонями. Она чувствовала, как жизнь уходит из него — секунда за секундой, вздох за вздохом, — и не могла ничего сделать. Впервые. Впервые в жизни она стояла на коленях перед умирающим и была <em>бессильна</em>.
+    </div>
+
+    <div class="spacer"></div>
+
+    <div class="text-block centered">
+      И тогда она закричала.
+    </div>
+
+    <div class="spacer"></div>
+
+    <div class="text-block centered">
+      Не словами. Не именем. Звуком, в котором было всё — вся боль, которую она забрала за все эти годы, все смерти, которые прожила, все жизни, которые держала в руках. Звуком, от которого треснули витражи в окнах храма и замерли на мгновение даже демоны.
+    </div>
+
+    <div class="flex-grow"></div>
+    <div class="page-number">— 5 —</div>
+  </div>
+</div>
+
+<!-- ============ PAGE 6 — «МИЛОСЕРДИЕ» ============ -->
+<div class="page page-with-bg">
+  <div class="art-bg">
+    <img src="https://i.postimg.cc/t4CBqM5H/Serafina-6.png" alt="Серафина стоит в тишине, свет возвращается, Бессмертный рядом">
+  </div>
+
+  <div class="watermark watermark-center">✙</div>
+  <div class="corner corner-tl">✦</div>
+  <div class="corner corner-tr">✦</div>
+  <div class="corner corner-bl">✦</div>
+  <div class="corner corner-br">✦</div>
+  <div class="border-frame border-top">
+    <div class="bline-h"></div>
+    <div class="bline-h-cross"></div>
+    <div class="bline-h-thin"></div>
+  </div>
+  <div class="border-frame border-bottom">
+    <div class="bline-h-thin"></div>
+    <div class="bline-h-cross"></div>
+    <div class="bline-h"></div>
+  </div>
+  <div class="border-frame border-left">
+    <div class="bline-v"></div>
+    <div class="bline-v-cross"></div>
+    <div class="bline-v-thin"></div>
+  </div>
+  <div class="border-frame border-right">
+    <div class="bline-v-thin"></div>
+    <div class="bline-v-cross"></div>
+    <div class="bline-v"></div>
+  </div>
+
+  <div class="page-inner">
+    <div class="spacer-xl"></div>
+
+    <div class="text-block centered">
+      Бессмертный подхватил её прежде, чем она упала. Одной рукой — второй он всё ещё держал меч. Она была лёгкой. Невесомой, как пустой сосуд, из которого вылили всё до последней капли. Глаза открыты, но взгляд — далеко. Там, куда он не мог за ней последовать.
+    </div>
+
+    <div class="spacer"></div>
+
+    <div class="dialogue">
+      <div class="dialogue-line">Вернись.</div>
+    </div>
+
+    <div class="text-block centered"><em>Тихо. Так тихо, что слово утонуло в грохоте боя.</em></div>
+
+    <div class="spacer"></div>
+
+    <div class="dialogue">
+      <div class="dialogue-line">Вернись. Слышишь? Это не просьба.</div>
+    </div>
+
+     <div class="text-block centered">
+      Её губы шевельнулись. Без звука. Он прочитал по ним — или придумал, что прочитал, — два слова:
+    </div>
+
+    <div class="spacer"></div>
+
+    <div class="dramatic"><em>Я здесь.</em></div>
+
+    <div class="text-block centered">
+      Она очнулась на закате. Бой был окончен. Разлом закрыли — не она, другие, те, кто пришёл после. Мёртвых унесли. Живые сидели у стен и молчали — тем молчанием, которое бывает только после того, как ты понял, что выжил, и ещё не решил, рад ли этому.
+    </div>
+
+    <div class="spacer"></div>
+
+    <div class="text-block centered">
+      Бессмертный сидел рядом. Без шлема. Без меча. Руки — на коленях, ладонями вверх. Тот же жест, что тогда, на берегу реки. Только теперь он не предлагал руку. Он <em>ждал</em>.
+    </div>
+
+    <div class="spacer"></div>
+
+    <div class="text-block centered">
+      Она подняла голову. Посмотрела на свои ладони — пустые, тёмные, без единого проблеска света. Потом — на площадь, на ряды тех, кого вынесли уже после неё. На тех, до кого она не дотянулась. На тех, кого не спасла.
+    </div>
+
+    <div class="spacer"></div>
+
+    <div class="dialogue">
+      <div class="dialogue-line">Свет вернётся?</div>
+    </div>
+
+    <div class="spacer"></div>
+
+    <div class="text-block centered"><em>Он смотрел на неё.</em></div>
+
+    <div class="spacer"></div>
+
+    <div class="dialogue">
+      <div class="dialogue-line">Не знаю.</div>
+    </div>
+ 
+    <div class="dialogue">
+      <div class="dialogue-line">Но если не вернётся — ты всё равно останешься собой. Ты больше, чем свет в твоих руках. Ты всегда была больше.</div>
+    </div>
+
+    <div class="spacer-lg"></div>
+
+    <div class="text-block centered">
+      Она протянула руку. Медленно. Осторожно. Как тогда, когда впервые коснулась умирающего мальчика — не зная, что произойдёт, не зная, получится ли, не зная ничего, кроме одного: что не может иначе.
+    </div>
+
+    <div class="spacer"></div>
+
+    <div class="text-block centered">
+      Её пальцы легли на его ладонь.
+    </div>
+
+    <div class="spacer"></div>
+
+    <div class="text-block centered">
+      И ничего не произошло. Никакого света. Никакого чуда. Только тепло. Обычное, человеческое тепло — от одной руки к другой.
+    </div>
+
+    <div class="spacer"></div>
+
+    <div class="text-block centered">
+      <em>И этого оказалось достаточно.</em>
+    </div>
+
+    <div class="flex-grow"></div>
+    <div class="page-number">— 6 —</div>
+  </div>
+</div>
+
+<!-- ============ PAGE 7 — «ЭПИЛОГ — ВЕЧНОСТЬ» ============ -->
+<div class="page page-with-bg">
+  <div class="art-bg">
+    <img src="https://i.postimg.cc/MGntRfNg/Serafina-7.png" alt="Два силуэта в золотом свете, уходящие вдаль среди цветов Лирионы">
+  </div>
+
+  <div class="watermark watermark-center">✙</div>
+  <div class="corner corner-tl">✦</div>
+  <div class="corner corner-tr">✦</div>
+  <div class="corner corner-bl">✦</div>
+  <div class="corner corner-br">✦</div>
+  <div class="border-frame border-top">
+    <div class="bline-h"></div>
+    <div class="bline-h-cross"></div>
+    <div class="bline-h-thin"></div>
+  </div>
+  <div class="border-frame border-bottom">
+    <div class="bline-h-thin"></div>
+    <div class="bline-h-cross"></div>
+    <div class="bline-h"></div>
+  </div>
+  <div class="border-frame border-left">
+    <div class="bline-v"></div>
+    <div class="bline-v-cross"></div>
+    <div class="bline-v-thin"></div>
+  </div>
+  <div class="border-frame border-right">
+    <div class="bline-v-thin"></div>
+    <div class="bline-v-cross"></div>
+    <div class="bline-v"></div>
+  </div>
+
+  <div class="page-inner" style="padding: 40px 56px 38px;">
+    <div class="spacer-lg"></div>
+
+    <div class="sacred-text" style="padding: 10px 28px; margin: 8px 0;">
+      <div class="inner" style="font-size: 13.5px; line-height: 2;">
+        Говорят, наутро свет вернулся.<br>
+        Тусклый. Слабый. Едва заметный —<br>
+        как пламя свечи, которую зажгли<br>
+        в комнате, где слишком долго было темно.<br><br>
+        Но он вернулся.<br><br>
+        И она снова опустилась на колени<br>
+        перед первым из тех, кто нуждался в ней.<br><br>
+        <strong>А он снова встал рядом.</strong>
+      </div>
+    </div>
+
+    <div class="spacer-lg"></div>
+    <div class="ornament-divider" style="margin: 8px 0;">✦ ✦ ✦</div>
+    <div class="spacer"></div>
+
+    <div class="text-block centered" style="font-size: 14.5px; line-height: 1.78; margin-bottom: 6px;">
+      Их нашли вместе.
+    </div>
+
+    <div class="text-block centered" style="font-size: 14.5px; line-height: 1.78; margin-bottom: 6px;">
+      На поле у Последнего Разлома — того, что открылся зимой, в самый короткий день года, когда солнце едва поднялось над горизонтом и тут же начало падать обратно. Разлом был закрыт. Демоны — изгнаны. Люди — спасены. Все до единого. Семьсот душ, которые должны были умереть в тот день, проснулись наутро живыми.
+    </div>
+
+    <div class="text-block centered" style="font-size: 14.5px; line-height: 1.78; margin-bottom: 6px;">
+      А посреди поля, среди золотых цветов Лирионы, которые почему-то распустились в декабре — вопреки всему, вопреки холоду и здравому смыслу, — лежала она. Тонкая. Тихая. С ладонями, обращёнными к небу. Без единого следа боли на лице — впервые за столько лет.
+    </div>
+
+    <div class="text-block centered" style="font-size: 14.5px; line-height: 1.78; margin-bottom: 6px;">
+      Рядом — он. На расстоянии вытянутой руки. Меч воткнут в землю между ними. Доспехи иссечены так, что невозможно было понять, где заканчивается металл и начинаются раны. Но лицо — спокойное. Как у человека, который наконец выполнил единственное обещание, которое имело значение.
+    </div>
+
+    <div class="text-block centered" style="font-size: 14.5px; margin-bottom: 4px;">
+      <em>Их пальцы почти соприкасались.</em>
+    </div>
+
+    <div class="ornament-divider-sm" style="margin: 6px 0;">— ✦ —</div>
+
+    <div class="text-block centered" style="font-size: 14.5px; line-height: 1.78; margin-bottom: 6px;">
+      Их похоронили там же, где нашли. Не стали уносить. Не посмели. Цветы Лирионы сомкнулись над ними — золотым покровом, — и больше никогда не увядали на этом месте. Ни зимой. Ни в засуху. Ни когда через это поле прошёл пожар и выжег всё на три лиги вокруг.
+    </div>
+
+    <div class="text-block centered" style="font-size: 14.5px; line-height: 1.78; margin-bottom: 6px;">
+      Люди приходят туда до сих пор. Приносят не цветы — их и так достаточно. Приносят тишину. Садятся рядом, плечом к плечу, и молчат. И говорят, что в этом молчании можно услышать, как кто-то тихо дышит. Двое. В унисон.
+    </div>
+
+    <div class="spacer"></div>
+
+    <div class="verse-centered" style="line-height: 2; margin: 6px 0; font-size: 14px;">
+      <span class="verse-line"><em>Она забирала чужую боль, пока не отдала всё.</em></span>
+      <span class="verse-line"><em>Он стоял рядом, пока мог стоять.</em></span>
+      <span class="verse-line"><em>Они не сказали друг другу главного слова.</em></span>
+      <span class="verse-line"><em>Но оно и не было нужно.</em></span>
+      <span class="verse-line">&nbsp;</span>
+      <span class="verse-line"><em>Они и были это слово.</em></span>
+    </div>
+
+    <div class="spacer"></div>
+
+    <div class="cross-symbol" style="font-size: 28px; opacity: 0.30; margin: 6px 0;">✙</div>
+
+    <div class="fracture" style="opacity: 0.45; letter-spacing: 8px; font-size: 10px; margin: 4px 0;">КОНЕЦ ЗАПИСИ</div>
+
+    <div class="flex-grow"></div>
+
+    <div style="text-align: center; margin-bottom: 4px;">
+      <span style="font-family: 'Cinzel', serif; font-weight: 600; font-size: 12px; color: rgba(140,90,35,0.28); letter-spacing: 5px;">СЕРАФИНА МИЛОСЕРДНАЯ</span>
+    </div>
+    <div style="text-align: center; margin-bottom: 2px;">
+      <span style="font-family: 'Crimson Pro', serif; font-style: italic; font-size: 11px; color: rgba(90,53,24,0.32); letter-spacing: 2px;">и тот, кто стоял рядом</span>
+    </div>
+
+    <div class="spacer"></div>
+    <div class="page-number">— 7 —</div>
+  </div>
+</div>
+
+
+</body>
+</html>
